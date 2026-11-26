@@ -51,6 +51,13 @@ export class NoticeController {
     return await this.noticeService.getNoticeFormData(id);
   }
 
+  @ApiOperation({ summary: "管理端预览通知" })
+  @Get(":id/preview")
+  @Permissions("sys:notice:list")
+  async getNoticePreview(@Param("id") id: string) {
+    return await this.noticeService.getNoticePreview(id);
+  }
+
   @ApiOperation({ summary: "阅读获取通知公告详情" })
   @Get(":id/detail")
   async getNoticeDetail(@Param("id") id: string, @CurrentUser("userId") userId: string) {

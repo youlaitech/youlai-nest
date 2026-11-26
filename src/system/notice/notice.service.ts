@@ -131,6 +131,16 @@ export class NoticeService {
     };
   }
 
+  /** 管理端预览通知，不修改阅读状态 */
+  async getNoticePreview(id: string) {
+    const notice = await this.noticeRepository.findOne({ where: { id: id.toString(), isDeleted: 0 } });
+    if (!notice) return null;
+    const publisher = notice.publisherId
+      ? await this.userRepository.findOne({ where: { id: notice.publisherId.toString() } })
+      : null;
+    return { ...notice, publisherName: publisher?.nickname ?? null };
+  }
+
   /**
    * 查看通知详情并标记已读
    */
