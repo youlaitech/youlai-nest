@@ -1,5 +1,7 @@
 import { NestFactory, Reflector } from "@nestjs/core";
 import { WsAdapter } from "@nestjs/platform-ws";
+import type { NestExpressApplication } from "@nestjs/platform-express";
+import { apishow, type OpenApiDocument } from "@apishow/apishow";
 import { AppModule } from "./app.module";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import { ValidationPipe, HttpStatus } from "@nestjs/common";
@@ -18,7 +20,7 @@ async function bootstrap() {
     };
   }
 
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
   const configService = app.get(ConfigService);
 
   // 使用原生 WebSocket 适配器
@@ -96,12 +98,15 @@ async function bootstrap() {
     },
   });
 
+  app.getHttpAdapter().getInstance().use(apishow({ document: document as unknown as OpenApiDocument }));
+
   // 端口通过环境变量 SERVER_PORT 配置（默认 8000）
   const portRaw = configService.get("APP_PORT") ?? configService.get("SERVER_PORT") ?? 8000;
   const port = Number(portRaw) || 8000;
   await app.listen(port);
   logger.log(`应用已启动: http://localhost:${port}`);
   logger.log(`接口文档: http://localhost:${port}/api-docs`);
+  logger.log(`ApiShow 文档: http://localhost:${port}/apishow/`);
 }
 
 void bootstrap();
