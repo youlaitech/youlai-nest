@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { NestFactory, Reflector } from "@nestjs/core";
 import { WsAdapter } from "@nestjs/platform-ws";
 import type { NestExpressApplication } from "@nestjs/platform-express";
@@ -85,10 +87,11 @@ async function bootstrap() {
 
   // Swagger 配置
   const config = new DocumentBuilder()
-    .setTitle("youlai-nest")
+    .setTitle("youlai-nest 接口文档")
     .setDescription(`youlai 全家桶（Node/Nest 11）权限管理后台接口文档`)
-    .setVersion("1.0")
+    .setVersion("2.4.0")
     .addBearerAuth()
+    .addSecurityRequirements("bearer")
     .build();
   const document = SwaggerModule.createDocument(app, config);
   // 使用 alpha 排序
@@ -98,15 +101,23 @@ async function bootstrap() {
     },
   });
 
-  app.getHttpAdapter().getInstance().use(apishow({ document: document as unknown as OpenApiDocument }));
+  // 文档入口 /doc.html：返回界面 index.html；静态资源由 apishow 中间件在 /apishow/ 下提供
+  const expressApp = app.getHttpAdapter().getInstance();
+  const apishowRoot = resolve(dirname(require.resolve("@apishow/apishow")), "..");
+  const docsHtml = readFileSync(join(apishowRoot, "ui", "index.html"), "utf8");
+  expressApp.get("/doc.html", (_req, res) => {
+    res.setHeader("Cache-Control", "no-cache");
+    res.type("html").send(docsHtml);
+  });
+  expressApp.use(apishow({ document: document as unknown as OpenApiDocument }));
 
   // 端口通过环境变量 SERVER_PORT 配置（默认 8000）
   const portRaw = configService.get("APP_PORT") ?? configService.get("SERVER_PORT") ?? 8000;
   const port = Number(portRaw) || 8000;
   await app.listen(port);
   logger.log(`应用已启动: http://localhost:${port}`);
-  logger.log(`接口文档: http://localhost:${port}/api-docs`);
-  logger.log(`ApiShow 文档: http://localhost:${port}/apishow/`);
+  logger.log(`接口文档: http://localhost:${port}/doc.html`);
+  logger.log(`Swagger UI: http://localhost:${port}/api-docs`);
 }
 
 void bootstrap();

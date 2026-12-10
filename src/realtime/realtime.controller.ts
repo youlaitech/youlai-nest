@@ -1,15 +1,16 @@
 import { Body, Controller, Get, Headers, Post } from "@nestjs/common";
-import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
+import { ApiBearerAuth, ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { Public } from "../common/decorators/auth.decorator";
 import { BusinessException } from "../common/exceptions/business.exception";
 import { ErrorCode } from "../common/enums/error-code.enum";
 import { RealtimeService } from "./realtime.service";
 import { REALTIME_TOPICS, SUPPORTED_TOPICS } from "./realtime.types";
+import { ResultDto } from "../common/dto/result.dto";
 
 /** 单次订阅主题上限，避免异常客户端占用过多服务端资源 */
 const MAX_TOPICS = 20;
 
-@ApiTags("13.实时推送")
+@ApiTags("11.实时通信")
 @ApiBearerAuth()
 @Controller("realtime")
 export class RealtimeController {
@@ -19,6 +20,7 @@ export class RealtimeController {
   @Public()
   @Post("tickets")
   @ApiOperation({ summary: "签发实时连接票据" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   async createTicket(
     @Body() body: { clientInstanceId?: string; platform?: string; topics?: string[] },
     @Headers("authorization") authorization?: string
@@ -53,6 +55,7 @@ export class RealtimeController {
   /** 查询当前节点在线状态 */
   @Get("presence")
   @ApiOperation({ summary: "获取在线状态" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   getPresence() {
     return this.realtimeService.presenceSnapshot();
   }

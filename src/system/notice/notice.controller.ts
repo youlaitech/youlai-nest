@@ -9,12 +9,13 @@ import {
   Query,
   SetMetadata,
 } from "@nestjs/common";
-import { ApiOperation, ApiTags } from "@nestjs/swagger";
+import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { CurrentUser } from "../../common/decorators/current-user.decorator";
 import { Permissions } from "../../common/decorators/auth.decorator";
 import { NoticeService } from "./notice.service";
 import { NoticeQueryDto } from "./dto/notice-query.dto";
 import { CreateNoticeDto, UpdateNoticeDto } from "./dto/notice-form.dto";
+import { ResultDto } from "../../common/dto/result.dto";
 
 @ApiTags("08.通知公告")
 @Controller("notices")
@@ -26,6 +27,7 @@ export class NoticeController {
   }
 
   @ApiOperation({ summary: "通知公告分页列表" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get()
   @SetMetadata("resource", "sys_notice")
   @Permissions("sys:notice:list")
@@ -34,6 +36,7 @@ export class NoticeController {
   }
 
   @ApiOperation({ summary: "新增通知公告" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Post()
   @Permissions("sys:notice:create")
   async saveNotice(
@@ -45,6 +48,7 @@ export class NoticeController {
   }
 
   @ApiOperation({ summary: "获取通知公告表单数据" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get(":id/form")
   @Permissions("sys:notice:update")
   async getNoticeForm(@Param("id") id: string) {
@@ -52,6 +56,7 @@ export class NoticeController {
   }
 
   @ApiOperation({ summary: "管理端预览通知" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get(":id/preview")
   @Permissions("sys:notice:list")
   async getNoticePreview(@Param("id") id: string) {
@@ -59,12 +64,14 @@ export class NoticeController {
   }
 
   @ApiOperation({ summary: "阅读获取通知公告详情" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get(":id/detail")
   async getNoticeDetail(@Param("id") id: string, @CurrentUser("userId") userId: string) {
     return await this.noticeService.getNoticeDetail(id, userId);
   }
 
   @ApiOperation({ summary: "全部已读" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Put("read-all")
   async readAll(@CurrentUser("userId") currentUserId: string) {
     await this.noticeService.readAll(currentUserId);
@@ -72,6 +79,7 @@ export class NoticeController {
   }
 
   @ApiOperation({ summary: "修改通知公告" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Put(":id")
   @Permissions("sys:notice:update")
   async updateNotice(
@@ -84,6 +92,7 @@ export class NoticeController {
   }
 
   @ApiOperation({ summary: "发布通知公告" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Put(":id/publish")
   @Permissions("sys:notice:publish")
   async publishNotice(@Param("id") id: string, @CurrentUser("userId") currentUserId: string) {
@@ -92,6 +101,7 @@ export class NoticeController {
   }
 
   @ApiOperation({ summary: "撤回通知公告" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Put(":id/revoke")
   @Permissions("sys:notice:revoke")
   async revokeNotice(@Param("id") id: string) {
@@ -100,6 +110,7 @@ export class NoticeController {
   }
 
   @ApiOperation({ summary: "删除通知公告" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Delete(":ids")
   @Permissions("sys:notice:delete")
   async deleteNotices(@Param("ids") ids: string) {
@@ -112,6 +123,7 @@ export class NoticeController {
   }
 
   @ApiOperation({ summary: "获取我的通知公告分页列表" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get("my")
   async getMyNoticePage(
     @CurrentUser("userId") currentUserId: string,

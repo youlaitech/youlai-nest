@@ -10,7 +10,7 @@ import {
   Query,
   SetMetadata,
 } from "@nestjs/common";
-import { ApiOperation, ApiTags } from "@nestjs/swagger";
+import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { CurrentUser } from "../../common/decorators/current-user.decorator";
 import { Permissions } from "../../common/decorators/auth.decorator";
 import { Log } from "../../common/decorators/log.decorator";
@@ -20,6 +20,7 @@ import { MenuService } from "./menu.service";
 import { CreateMenuDto } from "./dto/create-menu.dto";
 import { MenuAiFillDto } from "./dto/menu-ai-fill.dto";
 import { UpdateMenuDto } from "./dto/update-menu.dto";
+import { ResultDto } from "../../common/dto/result.dto";
 
 @ApiTags("04.菜单接口")
 @Controller("menus")
@@ -27,12 +28,14 @@ export class MenuController {
   constructor(private readonly menuService: MenuService) {}
 
   @ApiOperation({ summary: "获取路由列表" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get("routes")
   async getRoutes(@CurrentUser("userId") userId: string) {
     return await this.menuService.getRoutes(userId);
   }
 
   @ApiOperation({ summary: "菜单下拉树形列表" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get("options")
   async getMenuOptions(@Query("types") types?: string) {
     // 前端可传 types=C,M 或重复键 types=C&types=M，均按逗号拆分解析
@@ -46,6 +49,7 @@ export class MenuController {
   }
 
   @ApiOperation({ summary: "获取菜单列表" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get()
   @Permissions("sys:menu:list")
   @SetMetadata("resource", "sys_menu")
@@ -54,12 +58,14 @@ export class MenuController {
   }
 
   @ApiOperation({ summary: "AI 推断菜单的访问路径与权限标识" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Post("ai-fill")
   async aiFillMenu(@Body() menuAiFillDto: MenuAiFillDto) {
     return await this.menuService.aiFill(menuAiFillDto);
   }
 
   @ApiOperation({ summary: "新增菜单" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Post()
   @Permissions("sys:menu:create")
   async create(@CurrentUser("userId") currentUserId: string, @Body() createMenuDto: CreateMenuDto) {
@@ -69,6 +75,7 @@ export class MenuController {
   }
 
   @ApiOperation({ summary: "获取菜单表单数据" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get(":id/form")
   @Permissions("sys:menu:update")
   async getMenuForm(@Param("id") id: string): Promise<any> {
@@ -76,6 +83,7 @@ export class MenuController {
   }
 
   @ApiOperation({ summary: "修改菜单" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Put(":id")
   @Permissions("sys:menu:update")
   updateMenu(@Param("id") id: string, @Body() updateMenuDto: UpdateMenuDto): any {
@@ -83,6 +91,7 @@ export class MenuController {
   }
 
   @ApiOperation({ summary: "修改菜单显示状态" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.MENU, ActionTypeValue.UPDATE)
   @Patch(":id")
   @Permissions("sys:menu:update")
@@ -93,6 +102,7 @@ export class MenuController {
   }
 
   @ApiOperation({ summary: "删除菜单" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.MENU, ActionTypeValue.DELETE)
   @Delete(":id")
   @Permissions("sys:menu:delete")

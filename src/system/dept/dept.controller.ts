@@ -14,13 +14,14 @@ import {
 import { DeptService } from "./dept.service";
 import { CreateDeptDto } from "./dto/create-dept.dto";
 import { UpdateDeptDto } from "./dto/update-dept.dto";
-import { ApiOperation, ApiTags } from "@nestjs/swagger";
+import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { CurrentUser } from "../../common/decorators/current-user.decorator";
 import { Permissions } from "../../common/decorators/auth.decorator";
 import { Log } from "../../common/decorators/log.decorator";
 import { ActionTypeValue } from "../../common/enums/action-type.enum";
 import { LogModuleValue } from "../../common/enums/log-module.enum";
 import { DataPermission } from "../../common/decorators/data-permission.decorator";
+import { ResultDto } from "../../common/dto/result.dto";
 
 /**
  * 部门接口控制器
@@ -35,6 +36,7 @@ export class DeptController {
   }
 
   @ApiOperation({ summary: "部门下拉列表" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get("options")
   @SetMetadata("resource", "sys_dept")
   async getOptions() {
@@ -56,6 +58,7 @@ export class DeptController {
   }
 
   @ApiOperation({ summary: "创建部门" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Post()
   @Permissions("sys:dept:create")
   async create(@CurrentUser("userId") currentUserId: string, @Body() createDeptDto: CreateDeptDto) {
@@ -66,6 +69,7 @@ export class DeptController {
   }
 
   @ApiOperation({ summary: "获取部门详情" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get(":id/form")
   async getDeptForm(@Param("id") id: string) {
     const dept = await this.deptService.getDeptForm(id);
@@ -76,6 +80,7 @@ export class DeptController {
   }
 
   @ApiOperation({ summary: "编辑部门" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.DEPT, ActionTypeValue.UPDATE)
   @Put(":id")
   @Permissions("sys:dept:update")
@@ -109,6 +114,7 @@ export class DeptController {
   }
 
   @ApiOperation({ summary: "删除部门" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.DEPT, ActionTypeValue.DELETE)
   @Delete(":ids")
   @Permissions("sys:dept:delete")

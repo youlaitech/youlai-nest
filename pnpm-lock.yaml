@@ -18,8 +18,8 @@ importers:
         specifier: ^1.4.11
         version: 1.4.11
       '@apishow/apishow':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.2
+        version: 0.1.2
       '@aws-sdk/client-s3':
         specifier: ^3.900.0
         version: 3.1167.0
@@ -294,9 +294,9 @@ packages:
     resolution: {integrity: sha512-lnw+ZM1Io+cJAkReC0NPDjqObL8NtKzKIkdgEEKC8CUmkhurYhedbicN8Y8NYHgG1uLd2GozW3+/QqPRZaN+Lw==}
     engines: {node: ^18.19.1 || ^20.11.1 || >=22.0.0, npm: ^6.11.0 || ^7.5.6 || >=8.0.0, yarn: '>= 1.13.0'}
 
-  '@apishow/apishow@0.1.0':
-    resolution: {integrity: sha512-jV4KlikEoSSdBQi4v2APjbt+pWtrmm5UtuvAsTQl6jp/v74tqKNwcKrLWZ084WsD/4mxwJJlJz+g9z1n5AseBA==, tarball: https://registry.npmjs.org/@apishow/apishow/-/apishow-0.1.0.tgz}
-    engines: {node: '>=18'}
+  '@apishow/apishow@0.1.2':
+    resolution: {integrity: sha512-JgS/UMvAztUBnwN6D6DPP2gq4eNxO1nPYmCP7nSDmuymTU+SwOvfnvxSt89wHZhWIP9JhHoNg9qsm1fdH711Eg==}
+    engines: {node: '>=22'}
     hasBin: true
 
   '@aws-sdk/checksums@3.1002.5':
@@ -4215,7 +4215,7 @@ snapshots:
     transitivePeerDependencies:
       - chokidar
 
-  '@apishow/apishow@0.1.0': {}
+  '@apishow/apishow@0.1.2': {}
 
   '@aws-sdk/checksums@3.1002.5':
     dependencies:

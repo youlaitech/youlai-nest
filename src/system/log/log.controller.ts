@@ -1,9 +1,13 @@
 import { Controller, Get, Query, UsePipes, ValidationPipe } from "@nestjs/common";
-import { ApiOperation, ApiTags } from "@nestjs/swagger";
+import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { Permissions } from "../../common/decorators/auth.decorator";
 import { LogService } from "./log.service";
 import { LogQueryDto } from "./dto/log-query.dto";
 import { VisitTrendQueryDto } from "./dto/visit-trend-query.dto";
+import { VisitSummaryDto } from "./dto/visit-stats.dto";
+import { VisitTrendDto } from "./dto/visit-trend.dto";
+import { UserSummaryDto } from "./dto/visit-stats.dto";
+import { ResultDto } from "../../common/dto/result.dto";
 
 /**
  * 日志接口控制器
@@ -14,6 +18,7 @@ export class LogController {
   constructor(private readonly logService: LogService) {}
 
   @ApiOperation({ summary: "日志分页列表" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get()
   @Permissions("sys:log:list")
   @UsePipes(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: false }))
@@ -33,12 +38,14 @@ export class AnalyticsController {
   constructor(private readonly logService: LogService) {}
 
   @ApiOperation({ summary: "访问汇总" })
+  @ApiOkResponse({ type: VisitSummaryDto })
   @Get("visits/summary")
   async getVisitSummary() {
     return await this.logService.getVisitSummary();
   }
 
   @ApiOperation({ summary: "访问趋势" })
+  @ApiOkResponse({ type: VisitTrendDto })
   @Get("visits/trend")
   @UsePipes(new ValidationPipe({ transform: true, whitelist: true }))
   async getVisitTrend(@Query() query: VisitTrendQueryDto) {
@@ -46,6 +53,7 @@ export class AnalyticsController {
   }
 
   @ApiOperation({ summary: "用户汇总" })
+  @ApiOkResponse({ type: UserSummaryDto })
   @Get("users/summary")
   async getUserSummary() {
     return await this.logService.getUserSummary();

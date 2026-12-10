@@ -11,7 +11,7 @@ import {
   Query,
   SetMetadata,
 } from "@nestjs/common";
-import { ApiOperation, ApiTags } from "@nestjs/swagger";
+import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { Permissions } from "../../common/decorators/auth.decorator";
 import { Log } from "../../common/decorators/log.decorator";
 import { ActionTypeValue } from "../../common/enums/action-type.enum";
@@ -23,6 +23,7 @@ import { CreateDictItemDto } from "./dto/create-dict-item.dto";
 import { UpdateDictItemDto } from "./dto/update-dict-item.dto";
 import { DictQueryDto } from "./dto/dict-query.dto";
 import { DictItemQueryDto } from "./dto/dict-item-query.dto";
+import { ResultDto } from "../../common/dto/result.dto";
 
 @ApiTags("06.字典接口")
 @Controller("dicts")
@@ -30,6 +31,7 @@ export class DictController {
   constructor(private readonly dictService: DictService) {}
 
   @ApiOperation({ summary: "字典分页列表" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get()
   @Permissions("sys:dict:list")
   @SetMetadata("resource", "sys_dict")
@@ -38,12 +40,14 @@ export class DictController {
   }
 
   @ApiOperation({ summary: "字典下拉选项" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get("options")
   async getDictOptions() {
     return await this.dictService.getDictOptions();
   }
 
   @ApiOperation({ summary: "新增字典" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Post()
   @Permissions("sys:dict:create")
   async createDict(@Body() dictFormDto: DictFormDto) {
@@ -51,6 +55,7 @@ export class DictController {
   }
 
   @ApiOperation({ summary: "字典表单" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get(":id/form")
   @Permissions("sys:dict:update")
   async getDictForm(@Param("id") id: string) {
@@ -58,6 +63,7 @@ export class DictController {
   }
 
   @ApiOperation({ summary: "更新字典" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Put(":id")
   @Permissions("sys:dict:update")
   async updateDict(@Param("id") id: string, @Body() updateDictDto: UpdateDictDto) {
@@ -65,6 +71,7 @@ export class DictController {
   }
 
   @ApiOperation({ summary: "删除字典" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Delete(":ids")
   @Permissions("sys:dict:delete")
   async deleteDict(@Param("ids") ids: string) {
@@ -82,6 +89,7 @@ export class DictController {
   }
 
   @ApiOperation({ summary: "字典项分页列表" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get(":dictCode/items")
   @Permissions("sys:dict-item:list")
   async getDictItemPage(@Param("dictCode") dictCode: string, @Query() query: DictItemQueryDto) {
@@ -94,12 +102,14 @@ export class DictController {
   }
 
   @ApiOperation({ summary: "获取列表" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get(":dictCode/items/options")
   async getDictItems(@Param("dictCode") dictCode: string) {
     return await this.dictService.getDictItems(dictCode);
   }
 
   @ApiOperation({ summary: "新增字典项" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Post(":dictCode/items")
   @Permissions("sys:dict-item:create")
   async createDictItem(
@@ -111,6 +121,7 @@ export class DictController {
   }
 
   @ApiOperation({ summary: "字典项表单数据" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get(":dictCode/items/:itemId/form")
   @Permissions("sys:dict:update")
   async getDictItemForm(@Param("itemId") itemId: string) {
@@ -118,6 +129,7 @@ export class DictController {
   }
 
   @ApiOperation({ summary: "更新字典项" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.DICT, ActionTypeValue.UPDATE)
   @Put(":dictCode/items/:itemId")
   @Permissions("sys:dict-item:update")
@@ -129,6 +141,7 @@ export class DictController {
   }
 
   @ApiOperation({ summary: "删除字典项" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.DICT, ActionTypeValue.DELETE)
   @Delete(":dictCode/items/:itemIds")
   @Permissions("sys:dict-item:delete")

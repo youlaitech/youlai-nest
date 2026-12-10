@@ -86,7 +86,7 @@
    ```bash
    pnpm run start:dev
    ```
-   启动后访问 [http://localhost:8000/apishow/](http://localhost:8000/apishow/)（ApiShow）或 [http://localhost:8000/api-docs](http://localhost:8000/api-docs)（Swagger UI），能打开接口文档即说明后端已正常运行。
+   启动后访问 [http://localhost:8000/doc.html](http://localhost:8000/doc.html)（ApiShow）或 [http://localhost:8000/api-docs](http://localhost:8000/api-docs)（Swagger UI），能打开接口文档即说明后端已正常运行。
 
 6. 启动前端（可选）：
    如需可视化操作界面，启动配套前端 [vue3-element-admin](https://gitee.com/youlaiorg/vue3-element-admin)，访问 [http://localhost:3000](http://localhost:3000)，使用 `admin` / `123456` 登录。

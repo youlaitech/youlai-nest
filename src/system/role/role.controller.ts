@@ -10,7 +10,7 @@ import {
   Req,
   SetMetadata,
 } from "@nestjs/common";
-import { ApiOperation, ApiTags } from "@nestjs/swagger";
+import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { Permissions } from "../../common/decorators/auth.decorator";
 import { Log } from "../../common/decorators/log.decorator";
 import { ActionTypeValue } from "../../common/enums/action-type.enum";
@@ -19,6 +19,7 @@ import { RoleService } from "./role.service";
 import { CreateRoleDto } from "./dto/create-role.dto";
 import { UpdateRoleDto } from "./dto/update-role.dto";
 import { RoleQueryDto } from "./dto/role-query.dto";
+import { ResultDto } from "../../common/dto/result.dto";
 
 @ApiTags("03.角色接口")
 @Controller("roles")
@@ -26,18 +27,21 @@ export class RoleController {
   constructor(private readonly rolesService: RoleService) {}
 
   @ApiOperation({ summary: "角色下拉列表" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get("options")
   async getRoleOptions() {
     return await this.rolesService.getRoleOptions();
   }
 
   @ApiOperation({ summary: "角色编码下拉列表" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get("code-options")
   async getRoleCodeOptions() {
     return await this.rolesService.getRoleCodeOptions();
   }
 
   @ApiOperation({ summary: "角色分页列表" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get()
   @Permissions("sys:role:list")
   @SetMetadata("resource", "sys_role")
@@ -46,6 +50,7 @@ export class RoleController {
   }
 
   @ApiOperation({ summary: "新增角色" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Post()
   @Permissions("sys:role:create")
   async create(@Req() request, @Body() createRoleDto: CreateRoleDto) {
@@ -54,6 +59,7 @@ export class RoleController {
   }
 
   @ApiOperation({ summary: "角色表单数据" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get(":id/form")
   @Permissions("sys:role:update")
   async getRoleForm(@Param("id") id: string) {
@@ -61,6 +67,7 @@ export class RoleController {
   }
 
   @ApiOperation({ summary: "修改角色" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Put(":id")
   @Permissions("sys:role:update")
   async updateRole(@Param("id") id: string, @Body() updateRoleDto: UpdateRoleDto) {
@@ -69,6 +76,7 @@ export class RoleController {
   }
 
   @ApiOperation({ summary: "修改角色状态" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Put(":roleId/status")
   @Permissions("sys:role:update")
   async updateRoleStatus(@Param("roleId") roleId: string, @Query("status") status: number) {
@@ -77,6 +85,7 @@ export class RoleController {
   }
 
   @ApiOperation({ summary: "删除角色" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.ROLE, ActionTypeValue.DELETE)
   @Delete(":ids")
   @Permissions("sys:role:delete")
@@ -86,6 +95,7 @@ export class RoleController {
   }
 
   @ApiOperation({ summary: "获取角色权限" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get(":id/menu-ids")
   @Permissions("sys:role:update")
   async findMenuIds(@Param("id") roleId: string) {
@@ -93,6 +103,7 @@ export class RoleController {
   }
 
   @ApiOperation({ summary: "角色分配权限" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.ROLE, ActionTypeValue.GRANT)
   @Put(":id/menus")
   @Permissions("sys:role:assign")

@@ -20,7 +20,7 @@ import { UserService } from "./user.service";
 import { CreateUserDto } from "./dto/create-user.dto";
 import { UpdateUserDto } from "./dto/update-user.dto";
 import { UserQueryDto } from "./dto/user-query.dto";
-import { ApiOperation, ApiTags } from "@nestjs/swagger";
+import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { BusinessException } from "../../common/exceptions/business.exception";
 import { CurrentUser } from "../../common/decorators/current-user.decorator";
 import type { CurrentUserInfo } from "../../common/interfaces/current-user.interface";
@@ -39,6 +39,9 @@ import { Logger as WinstonLogger } from "winston";
 import { Log } from "../../common/decorators/log.decorator";
 import { ActionTypeValue } from "../../common/enums/action-type.enum";
 import { LogModuleValue } from "../../common/enums/log-module.enum";
+import { CurrentUserDto } from "./dto/current-user.dto";
+import { UserFormDto } from "./dto/user-form.dto";
+import { ResultDto } from "../../common/dto/result.dto";
 
 /**
  * 用户接口控制器
@@ -55,18 +58,21 @@ export class UserController {
   }
 
   @ApiOperation({ summary: "获取当前登录用户信息" })
+  @ApiOkResponse({ type: CurrentUserDto })
   @Get("me")
   async getCurrentUser(@CurrentUser() currentUser: CurrentUserInfo) {
     return await this.userService.findMe(currentUser);
   }
 
   @ApiOperation({ summary: "获取个人中心用户信息" })
+  @ApiOkResponse({ type: CurrentUserDto })
   @Get("profile")
   async getUserProfile(@CurrentUser() currentUser: CurrentUserInfo) {
     return await this.userService.findMe(currentUser);
   }
 
   @ApiOperation({ summary: "个人中心修改用户信息" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.USER, ActionTypeValue.UPDATE)
   @Put("profile")
   async updateUserProfile(@Req() req, @Body() profileDto: UserProfileDto) {
@@ -149,12 +155,14 @@ export class UserController {
   }
 
   @ApiOperation({ summary: "获取用户下拉选项" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get("options")
   async listUserOptions() {
     return await this.userService.listUserOptions();
   }
 
   @ApiOperation({ summary: "新增用户" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.USER, ActionTypeValue.INSERT)
   @Post()
   @Permissions("sys:user:create")
@@ -163,6 +171,7 @@ export class UserController {
   }
 
   @ApiOperation({ summary: "当前用户修改密码" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.USER, ActionTypeValue.CHANGE_PASSWORD)
   @Put("password")
   async changeCurrentUserPassword(
@@ -173,24 +182,28 @@ export class UserController {
   }
 
   @ApiOperation({ summary: "发送短信验证码（绑定或更换手机号）" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Post("mobile/code")
   async sendMobileCode(@Query("mobile") mobile: string) {
     return await this.userService.sendMobileCode(mobile);
   }
 
   @ApiOperation({ summary: "绑定或更换手机号" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Put("mobile")
   async bindOrChangeMobile(@CurrentUser("userId") userId: string, @Body() data: MobileUpdateDto) {
     return await this.userService.bindOrChangeMobile(userId, data);
   }
 
   @ApiOperation({ summary: "解绑手机号" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Delete("mobile")
   async unbindMobile(@CurrentUser("userId") userId: string, @Body() data: PasswordVerifyDto) {
     return await this.userService.unbindMobile(userId, data.password);
   }
 
   @ApiOperation({ summary: "发送邮箱验证码（绑定或更换邮箱）" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Post("email/code")
   async sendEmailCode(@Query("email") email: string) {
     await this.userService.sendEmailCode(email);
@@ -198,18 +211,21 @@ export class UserController {
   }
 
   @ApiOperation({ summary: "绑定或更换邮箱" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Put("email")
   async bindOrChangeEmail(@CurrentUser("userId") userId: string, @Body() data: EmailUpdateDto) {
     return await this.userService.bindOrChangeEmail(userId, data);
   }
 
   @ApiOperation({ summary: "解绑邮箱" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Delete("email")
   async unbindEmail(@CurrentUser("userId") userId: string, @Body() data: PasswordVerifyDto) {
     return await this.userService.unbindEmail(userId, data.password);
   }
 
   @ApiOperation({ summary: "导入用户" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.USER, ActionTypeValue.IMPORT)
   @Post("import")
   @Permissions("sys:user:import")
@@ -256,6 +272,7 @@ export class UserController {
   // :param 路由
 
   @ApiOperation({ summary: "获取用户表单数据" })
+  @ApiOkResponse({ type: UserFormDto })
   @Get(":id/form")
   @Permissions("sys:user:update")
   async getUserFormData(@Param("id") id: string) {
@@ -263,6 +280,7 @@ export class UserController {
   }
 
   @ApiOperation({ summary: "修改用户" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.USER, ActionTypeValue.UPDATE)
   @Put(":id")
   @Permissions("sys:user:update")
@@ -271,6 +289,7 @@ export class UserController {
   }
 
   @ApiOperation({ summary: "删除用户" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.USER, ActionTypeValue.DELETE)
   @Delete(":ids")
   @Permissions("sys:user:delete")
@@ -296,6 +315,7 @@ export class UserController {
   }
 
   @ApiOperation({ summary: "修改用户状态" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.USER, ActionTypeValue.UPDATE)
   @Patch(":userId/status")
   @Permissions("sys:user:update")
@@ -304,6 +324,7 @@ export class UserController {
   }
 
   @ApiOperation({ summary: "重置指定用户密码" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.USER, ActionTypeValue.RESET_PASSWORD)
   @Put(":userId/password/reset")
   @Permissions("sys:user:reset-password")

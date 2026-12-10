@@ -1,7 +1,8 @@
 import { Controller, Delete, Post, Query, UploadedFile, UseInterceptors } from "@nestjs/common";
 import { FileInterceptor } from "@nestjs/platform-express";
-import { ApiOperation, ApiTags } from "@nestjs/swagger";
+import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { FileService } from "./file.service";
+import { ResultDto } from "../common/dto/result.dto";
 
 // 上传大小上限，避免超大文件全量读入内存；未配置或格式非法时按 50MB 兜底
 const configuredUploadSize = Number(process.env.OSS_UPLOAD_MAX_SIZE);
@@ -19,6 +20,7 @@ export class FileController {
   constructor(private readonly fileService: FileService) {}
 
   @ApiOperation({ summary: "上传文件" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Post()
   @UseInterceptors(FileInterceptor("file", { limits: { fileSize: MAX_UPLOAD_SIZE } }))
   async upload(@UploadedFile() file: any) {
@@ -26,6 +28,7 @@ export class FileController {
   }
 
   @ApiOperation({ summary: "删除文件" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Delete()
   async delete(@Query("filePath") filePath?: string) {
     return await this.fileService.deleteFile(filePath);

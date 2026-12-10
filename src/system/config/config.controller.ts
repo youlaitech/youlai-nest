@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, Param, Post, Put, Query } from "@nestjs/common";
-import { ApiOperation, ApiTags } from "@nestjs/swagger";
+import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { Log } from "../../common/decorators/log.decorator";
 import { ActionTypeValue } from "../../common/enums/action-type.enum";
 import { LogModuleValue } from "../../common/enums/log-module.enum";
@@ -8,6 +8,7 @@ import { ConfigQueryDto } from "./dto/config-query.dto";
 import { CreateConfigDto, UpdateConfigDto } from "./dto/config-form.dto";
 import { CurrentUser } from "../../common/decorators/current-user.decorator";
 import { Permissions } from "../../common/decorators/auth.decorator";
+import { ResultDto } from "../../common/dto/result.dto";
 
 /**
  * 系统配置接口控制器
@@ -22,6 +23,7 @@ export class ConfigController {
   }
 
   @ApiOperation({ summary: "系统配置分页列表" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get()
   @Permissions("sys:config:list")
   async page(@Query() query: ConfigQueryDto) {
@@ -29,6 +31,7 @@ export class ConfigController {
   }
 
   @ApiOperation({ summary: "新增系统配置" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Post()
   @Permissions("sys:config:create")
   async saveConfig(
@@ -40,6 +43,7 @@ export class ConfigController {
   }
 
   @ApiOperation({ summary: "获取系统配置表单数据" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Get(":id/form")
   @Permissions("sys:config:update")
   async getConfigForm(@Param("id") id: string) {
@@ -47,6 +51,7 @@ export class ConfigController {
   }
 
   @ApiOperation({ summary: "刷新系统配置缓存" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Put("refresh")
   @Permissions("sys:config:refresh")
   async refreshCache() {
@@ -55,6 +60,7 @@ export class ConfigController {
   }
 
   @ApiOperation({ summary: "修改系统配置" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.CONFIG, ActionTypeValue.UPDATE)
   @Put(":id")
   @Permissions("sys:config:update")
@@ -68,6 +74,7 @@ export class ConfigController {
   }
 
   @ApiOperation({ summary: "删除系统配置" })
+  @ApiOkResponse({ type: ResultDto, description: "成功" })
   @Log(LogModuleValue.CONFIG, ActionTypeValue.DELETE)
   @Delete(":id")
   @Permissions("sys:config:delete")
