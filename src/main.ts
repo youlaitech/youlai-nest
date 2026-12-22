@@ -89,7 +89,7 @@ async function bootstrap() {
   const config = new DocumentBuilder()
     .setTitle("youlai-nest 接口文档")
     .setDescription(`youlai 全家桶（Node/Nest 11）权限管理后台接口文档`)
-    .setVersion("2.4.0")
+    .setVersion("2.4.1")
     .addBearerAuth()
     .addSecurityRequirements("bearer")
     .build();
