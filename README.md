@@ -20,7 +20,8 @@
 
 [![在线预览](https://img.shields.io/badge/在线预览-2D8CF0?style=for-the-badge\&logo=google-chrome\&logoColor=white)](https://admin.youlai.tech)
 [![移动端预览](https://img.shields.io/badge/移动端预览-19BE6B?style=for-the-badge\&logo=android\&logoColor=white)](https://app.youlai.tech)
-[![阅读文档](https://img.shields.io/badge/阅读文档-8B5CF6?style=for-the-badge\&logo=gitbook\&logoColor=white)](https://www.youlai.tech/docs/server/spring-boot/)
+[![阅读文档](https://img.shields.io/badge/阅读文档-8B5CF6?style=for-the-badge\&logo=gitbook\&logoColor=white)](https://www.youlai.tech/docs/server/nestjs/)
+[![官网](https://img.shields.io/badge/官网-FF9F1C?style=for-the-badge\&logo=safari\&logoColor=white)](https://www.youlai.tech)
 [![English](https://img.shields.io/badge/English-00B4D8?style=for-the-badge\&logo=google-translate\&logoColor=white)](./README.en.md)
 
 </div>
@@ -90,10 +91,16 @@
 
 <table align="center">
   <tr>
-    <td><img alt="APP预览1" width="200" src="./docs/images/preview/app-01.png"></td>
-    <td><img alt="APP预览2" width="200" src="./docs/images/preview/app-02.png"></td>
-    <td><img alt="APP预览3" width="200" src="./docs/images/preview/app-03.png"></td>
-    <td><img alt="APP预览4" width="200" src="./docs/images/preview/app-04.png"></td>
+    <td><img alt="移动端首页与访问趋势" width="200" src="./docs/images/preview/app-01.png"></td>
+    <td><img alt="登录页" width="200" src="./docs/images/preview/app-03.png"></td>
+    <td><img alt="工作台" width="200" src="./docs/images/preview/app-02.png"></td>
+    <td><img alt="个人中心" width="200" src="./docs/images/preview/app-04.png"></td>
+  </tr>
+  <tr>
+    <td><img alt="深色模式首页" width="200" src="./docs/images/preview/app-07.png"></td>
+    <td><img alt="深色模式登录页" width="200" src="./docs/images/preview/app-08.png"></td>
+    <td><img alt="用户管理" width="200" src="./docs/images/preview/app-05.png"></td>
+    <td><img alt="主题设置" width="200" src="./docs/images/preview/app-06.png"></td>
   </tr>
 </table>
 
